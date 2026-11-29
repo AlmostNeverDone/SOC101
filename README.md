@@ -54,11 +54,11 @@ The three cases resulted in different outcomes: a phishing attempt successfully 
 
 [Alert Intake & Triage (警報接收與初判)]
 * Review alert details and logic<br/>
-  查看警報詳情和邏輯</b>
+  查看警報詳情和邏輯<br/>
 * Identify initial IOCs (IP, domain, URL)<br/>
-  確定初始入侵指標 (IP 位址、網域名稱、URL)</b>
+  確定初始入侵指標 (IP 位址、網域名稱、URL)<br/>
 * Assign priority based on severity<br/>
-  根據嚴重性分配優先級</b>
+  根據嚴重性分配優先級<br/>
 <br/>
 <br/>
 
@@ -94,7 +94,6 @@ The three cases resulted in different outcomes: a phishing attempt successfully 
 | Incident Classification <br/>事件分類 | True Positive, False Positive <br/>真陽性、誤報 |
 | Incident Escalation <br/>事件升級 | Escalation decision, containment assessment <br/>升級判斷、控制措施成效評估 |
 | Case Reporting <br/>案例報告 | 5Ws, affected entities, attack indicators, closure rationale <br/>5W 分析、受影響實體、攻擊指標、結案理由 |
-| SOC Performance <br/>SOC 調查績效 | MTTR, report scoring, investigation feedback <br/>平均回應時間、報告評分、調查回饋 |
 
 
 <br/>
@@ -106,43 +105,62 @@ The three cases resulted in different outcomes: a phishing attempt successfully 
 
 <h2>Materials and Methods｜材料與方法</h2>
 
-[Environment]
-* TryHackMe SOC Simulator (SOC 模擬調查平台)</b>
-* Elastic SIEM (安全事件與日誌調查平台)</b>
-* Analyst Workstation (SOC 分析師工作站)</b>
-* TryDetectThis (情境式威脅情報與 IP 分析工具)</b>
-* Employee and Asset Inventory (員工與資產清單)</b>
-* Office Network: 10.20.2.0/24
-* Alert Queue and Case Reporting Interface (警報佇列與案例報告介面)</b>
-
-</div>
+[Environment (環境)]
+* TryHackMe SOC Simulator<br/>
+  SOC 模擬調查平台<br/>
+* Elastic SIEM<br/>
+  安全事件與日誌調查平台<br/>
+* Analyst Workstation<br/>
+  SOC 分析師工作站<br/>
+* TryDetectThis<br/>
+  情境式威脅情報與 IP 分析工具<br/>
+* Employee and Asset Inventory<br/>
+  員工與資產清單<br/>
+* Office Network: 10.20.2.0/24<br/>
+  辦公室網段<br/>
+* Alert Queue and Case Reporting Interface<br/>
+  警報佇列與案例報告介面<br/>
+<br/>
 <br/>
 
-[Available Data Sources]
-* Email Logs (電子郵件日誌)</b>
-* Firewall Logs (防火牆日誌)</b>
-* ModSecurity Audit Logs (ModSecurity 稽核日誌)</b>
-
-</div>
+[Available Data Sources (可用資料來源)]
+* Email Logs<br/>
+  電子郵件日誌<br/>
+* Firewall Logs<br/>
+  防火牆日誌<br/>
+* ModSecurity Audit Logs<br/>
+  ModSecurity 稽核日誌<br/>
+<br/>
 <br/>
 
-[Investigation Activities]
-* Review SOC Documentation and Alert Triage Playbook (檢視 SOC 文件與警報分類手冊)</b>
-* Review Alert Queue and Identify Initial Indicators (檢視警報佇列並識別初始指標)</b>
-* Group Related Alerts into Investigation Cases (將相關警報關聯為調查案例)</b>
-* Perform Initial Risk-Based Triage and Prioritization (執行初步風險分類與優先排序)</b>
-* Correlate Employees, Workstations, and Internal IP Addresses (關聯員工、工作站與內部 IP 位址)</b>
-* Investigate Email and Firewall Events in Elastic SIEM (使用 Elastic SIEM 調查郵件與防火牆事件)</b>
-* Correlate Suspicious Emails with Subsequent Network Activity (將可疑郵件與後續網路活動進行關聯)</b>
-* Validate Malicious Network Indicators with TryDetectThis (使用 TryDetectThis 驗證惡意網路指標)</b>
-* Distinguish Legitimate Business Activity from Malicious Activity (區分合法業務活動與惡意活動)</b>
-* Classify Alerts as True Positive or False Positive (將警報分類為真陽性或誤報)</b>
-* Assess Containment Effectiveness and Escalation Requirements (評估安全控制成效與升級需求)</b>
-* Document Affected Entities, Indicators, Timeline, and Investigation Findings (記錄受影響實體、指標、時間軸與調查結果)</b>
-* Submit Case Reports and Close Investigated Alerts (提交案例報告並關閉已完成調查的警報)</b>
-* Review Investigation Scores and Automated SOC Feedback (檢視調查評分與自動化 SOC 回饋)</b>
+[Investigation Activities (調查活動)]
+* Review SOC documentation and the alert triage playbook<br/>
+  檢視 SOC 文件與警報分類手冊<br/>
+* Review the alert queue and identify initial indicators<br/>
+  檢視警報佇列並識別初始指標<br/>
+* Group related alerts into investigation cases<br/>
+  將相關警報關聯為調查案例<br/>
+* Perform initial risk-based triage and prioritization<br/>
+  執行初步風險分類與優先排序<br/>
+* Correlate employees, workstations, and internal IP addresses<br/>
+  關聯員工、工作站與內部 IP 位址<br/>
+* Investigate email and firewall events in Elastic SIEM<br/>
+  使用 Elastic SIEM 調查郵件與防火牆事件<br/>
+* Correlate suspicious emails with subsequent network activity<br/>
+  將可疑郵件與後續網路活動進行關聯<br/>
+* Validate malicious network indicators with TryDetectThis<br/>
+  使用 TryDetectThis 驗證惡意網路指標<br/>
+* Distinguish legitimate business activity from malicious activity<br/>
+  區分合法業務活動與惡意活動<br/>
+* Classify alerts as True Positive or False Positive<br/>
+  將警報分類為真陽性或誤報<br/>
+* Assess containment effectiveness and escalation requirements<br/>
+  評估安全控制成效與升級需求<br/>
+* Document affected entities, indicators, timeline, and investigation findings<br/>
+  記錄受影響實體、指標、時間軸與調查結果<br/>
+* Submit case reports and close investigated alerts<br/>
+  提交案例報告並關閉已完成調查的警報<br/>
 
-</div>
 <br/>
 
 ---------
@@ -260,13 +278,35 @@ The investigation demonstrated that alert severity and suspicious indicators alo
 
 本次調查顯示，僅依靠警報嚴重度或可疑指標並不足以決定最終事件結果。Case A 為真實惡意活動，但已由安全控制成功阻擋；Case B 因成功連線至確認為惡意的目的地而需要升級處理；Case C 則展示合法業務活動同樣可能觸發安全偵測。
 
-The SOC Simulator assessment also provided feedback on case-reporting quality. The reports received 95/100 for Alert 8815, 108/110 for Alert 8816, 90/100 for Alert 8817, and full scores for Alerts 8814 and 8818. Feedback highlighted the importance of clearly explaining threat-actor objectives, associating timestamps with individual events, and ensuring remediation recommendations remain proportional to the actual impact.
-
-SOC Simulator 同時對案例報告品質提供自動化評估。Alert 8815 獲得 95/100、Alert 8816 獲得 108/110、Alert 8817 獲得 90/100，而 Alert 8814 與 8818 均獲得滿分。評估結果指出，後續仍應加強攻擊者目的說明、將時間戳記明確對應至各項事件，並確保補救建議與實際影響程度保持適當比例。
-
 Overall, this project strengthened practical skills in risk-based alert triage, event correlation, phishing investigation, threat intelligence validation, incident classification, escalation decision-making, and SOC case reporting.
 
 整體而言，本專題強化了風險導向警報分類、事件關聯、釣魚郵件調查、威脅情報驗證、事件分類、升級判斷，以及 SOC 案例報告等實務能力。
+
+<br/>
+<br/>
+
+---------
+
+<h2>Recommended Actions｜建議措施</h2>
+
+The following actions were recommended in the case reports and were not executed within the simulator. Each row starts from the attacker technique or gap observed, maps it to the relevant ISO/IEC 27001:2022 Annex A control, and then states the recommended action. Actions are kept proportional to each case: Case A was contained by the firewall, Case B involved an allowed connection to a malicious destination, and Case C was a false positive that required only detection tuning. The scenario did not provide the organisation's ISMS or Statement of Applicability, so the mapping identifies relevant controls rather than conformity findings.
+
+以下措施為案例報告中提出的建議，並未在模擬環境中實際執行。每一列從觀察到的攻擊技術或缺口出發，對照相關的 ISO/IEC 27001:2022 附錄 A 控制措施，再列出建議採取的行動。各項措施依案例的實際影響保持適當比例：Case A 已由防火牆阻擋，Case B 涉及獲准連往惡意目的地的連線，Case C 則為僅需調整偵測規則的誤報。由於本情境未提供組織的資訊安全管理系統 (ISMS) 或適用性聲明 (SoA)，此對照僅指出相關控制措施，而非符合性稽核結論。
+
+<br/>
+
+| Case | Phase | Addresses | ISO/IEC 27001:2022 Annex A | Action |
+| --- | --- | --- | --- | --- |
+| A | Containment<br/>遏制 | Phishing: Spearphishing Link<br/>[[T1566.002](https://attack.mitre.org/techniques/T1566/002/)] <br/>網路釣魚：魚叉式釣魚連結 | Response to information security incidents<br/>[A.5.26] <br/>資訊安全事故之回應 | Purge the Amazon-themed email from Hannah Harris's mailbox and search for other recipients<br/>從 Hannah Harris 的信箱清除 Amazon 主題郵件，並搜尋是否有其他收件者 |
+| A | Hardening<br/>強化 | User Execution: Malicious Link<br/>[[T1204.001](https://attack.mitre.org/techniques/T1204/001/)] <br/>使用者執行：惡意連結 | Information security awareness, education and training<br/>[A.6.3] <br/>資訊安全認知、教育及訓練 | Inform the user that the link was a blocked phishing attempt and reinforce phishing reporting<br/>告知使用者該連結為已阻擋的釣魚嘗試，並加強釣魚郵件回報觀念 |
+| B | Containment<br/>遏制 | Phishing: Spearphishing Link<br/>[[T1566.002](https://attack.mitre.org/techniques/T1566/002/)] <br/>網路釣魚：魚叉式釣魚連結 | Response to information security incidents<br/>[A.5.26] <br/>資訊安全事故之回應 | Purge the Microsoft lookalike email from Charlotte Allen's mailbox and search for other recipients<br/>從 Charlotte Allen 的信箱清除 Microsoft 仿冒郵件，並搜尋是否有其他收件者 |
+| B | Containment<br/>遏制 | User Execution: Malicious Link<br/>[[T1204.001](https://attack.mitre.org/techniques/T1204/001/)] <br/>使用者執行：惡意連結 | Web filtering<br/>[A.8.23] <br/>網頁過濾 | Block the lookalike domain and 45.148.10.131 at the firewall and web filter<br/>於防火牆與網頁過濾封鎖仿冒網域與 45.148.10.131 |
+| B | Containment<br/>遏制 | Credential submission could not be confirmed or excluded<br/>無法確認或排除憑證是否已遭提交 | Authentication information<br/>[A.5.17] <br/>鑑別資訊 | Reset Charlotte Allen's password and review recent sign-in activity for the account<br/>重設 Charlotte Allen 的密碼，並檢視該帳號近期的登入活動 |
+| B | Hardening<br/>強化 | Phishing: Spearphishing Link<br/>[[T1566.002](https://attack.mitre.org/techniques/T1566/002/)] <br/>網路釣魚：魚叉式釣魚連結 | Secure authentication<br/>[A.8.5] <br/>安全鑑別 | Confirm that MFA is enforced so that stolen passwords alone cannot be used<br/>確認已強制使用 MFA，使遭竊的密碼無法單獨被利用 |
+| B | Hardening<br/>強化 | Acquire Infrastructure: Domains<br/>[[T1583.001](https://attack.mitre.org/techniques/T1583/001/)] <br/>取得基礎設施：網域 | Threat intelligence<br/>[A.5.7] <br/>威脅情資 | Feed lookalike and newly registered domains into email and web filtering<br/>將仿冒網域與新註冊網域納入郵件與網頁過濾 |
+| C | Tuning<br/>調整 | Approved HR partner domain triggered phishing detections<br/>已核准的 HR 合作夥伴網域觸發釣魚偵測 | Information security in supplier relationships<br/>[A.5.19] <br/>供應者關係中之資訊安全 | Register hrconnex.thm as an approved supplier domain and tune the detection rule<br/>將 hrconnex.thm 登錄為核准的供應商網域，並調整偵測規則 |
+| All | Logging Gap<br/>日誌缺口 | User actions and credential submission not observable<br/>無法觀察使用者操作與憑證提交 | Logging<br/>[A.8.15] <br/>日誌記錄 | Collect endpoint and web proxy logs in the SIEM<br/>將端點與網頁代理日誌納入 SIEM |
+| All | Lessons Learned<br/>事後檢討 | Both phishing emails reached user mailboxes<br/>兩封釣魚郵件皆送達使用者信箱 | Learning from information security incidents<br/>[A.5.27] <br/>由資訊安全事故中學習 | Review why the email gateway delivered both phishing emails<br/>檢討郵件閘道為何未攔截兩封釣魚郵件 |
 
 <br/>
 <br/>
@@ -281,7 +321,7 @@ Alert triage is not simply a process of identifying whether an alert is maliciou
 
 <br/>
 
-Risk-Based Prioritization (風險導向優先排序)
+<b>Risk-Based Prioritization (風險導向優先排序)</b>
 
 Alert severity is an important triage factor, but it should not be treated as the final risk assessment. Initial priority should consider available indicators, affected assets, observable network activity, and potential impact, while the final risk level should be updated after investigation.
 
@@ -289,7 +329,7 @@ Alert severity is an important triage factor, but it should not be treated as th
 
 <br/>
 
-True Positive Does Not Always Require Escalation (真陽性不一定需要升級)
+<b>True Positive Does Not Always Require Escalation (真陽性不一定需要升級)</b>
 
 Case A demonstrated that a confirmed malicious activity can still be closed without escalation when existing security controls successfully contain the threat and no evidence of further compromise is identified.
 
@@ -297,7 +337,7 @@ Case A 顯示，即使事件確認為真陽性，只要現有安全控制成功�
 
 <br/>
 
-Successful Connection Changes the Risk (成功連線會改變風險程度)
+<b>Successful Connection Changes the Risk (成功連線會改變風險程度)</b>
 
 Case B demonstrated the importance of evaluating whether preventive controls actually stopped the activity. An allowed connection to a destination independently classified as malicious significantly increased the potential impact and justified escalation for further investigation.
 
@@ -305,7 +345,7 @@ Case B 顯示，分析師必須確認預防性安全控制是否真正阻止事�
 
 <br/>
 
-Business Context Is Critical for False Positive Analysis (業務情境對誤報分析十分重要)
+<b>Business Context Is Critical for False Positive Analysis (業務情境對誤報分析十分重要)</b>
 
 Case C demonstrated that suspicious external links should not automatically be treated as malicious. Internal communication and business context confirmed that the external HR domain was part of a legitimate onboarding process, preventing unnecessary escalation.
 
@@ -313,7 +353,7 @@ Case C 顯示，包含可疑外部連結的郵件不應直接被視為惡意。�
 
 <br/>
 
-Telemetry Must Be Distinguished from Attacker-Supplied Content (安全遙測應與攻擊者提供的內容區分)
+<b>Telemetry Must Be Distinguished from Attacker-Supplied Content (安全遙測應與攻擊者提供的內容區分)</b>
 
 During Case B, the IP address shown inside the phishing email was classified as CLEAN, while the destination IP actually observed in firewall telemetry was classified as MALICIOUS. This highlights the importance of distinguishing attacker-controlled content from indicators directly observed by security systems.
 
@@ -321,7 +361,7 @@ During Case B, the IP address shown inside the phishing email was classified as 
 
 <br/>
 
-Evidence Boundaries and Reporting Accuracy (證據邊界與報告精準度)
+<b>Evidence Boundaries and Reporting Accuracy (證據邊界與報告精準度)</b>
 
 The available SIEM telemetry was limited primarily to Email, Firewall, and Webserver logs. Therefore, conclusions regarding user actions, credential submission, or endpoint compromise should not exceed what the available evidence can support.
 
@@ -340,4 +380,6 @@ High-quality SOC reporting should clearly distinguish confirmed observations fro
 <h2>Reference｜參考</h2>
 
 [TryHackMe] [SOC Simulator](https://tryhackme.com/soc-sim)<br/>
+[MITRE] [MITRE ATT&CK](https://attack.mitre.org/)<br/>
+[ISO] [ISO/IEC 27001:2022 Information security management systems](https://www.iso.org/standard/27001)<br/>
 <br/>
